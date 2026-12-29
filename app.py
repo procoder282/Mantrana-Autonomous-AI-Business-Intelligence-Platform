@@ -1,6 +1,7 @@
 import plotly.express as px
 import streamlit as st
 from src.kpis import load, summary, monthly_revenue, top_by
+import pandas as pd
 
 st.set_page_config(page_title="Mantrana", layout="wide")
 st.title("Mantrana: AI Business Intelligence")
@@ -29,3 +30,11 @@ countries = top_by(sales, returns, "Country", 5)
 right.plotly_chart(px.bar(x=countries.index, y=countries.values,
                           title="Top 5 countries",
                           labels={"x": "", "y": "£"}))
+
+rfm = pd.read_parquet("data/processed/segments.parquet")
+table = rfm.groupby("segment").agg(
+    customers=("monetary", "size"), recency=("recency", "mean"),
+    orders=("frequency", "mean"), revenue=("monetary", "sum"))
+st.subheader("Customer segments")
+st.dataframe(table.round(1))
+st.plotly_chart(px.bar(table, y="revenue", title="Revenue by segment"))
