@@ -5,3 +5,6 @@ streamlit
 plotly
 scikit-learn
 xgboost
+langgraph
+langchain-groq
+python-dotenv
