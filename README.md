@@ -7,7 +7,7 @@ Turns raw retail transactions into KPIs, customer segments and, in later phases,
 |---|---|
 | Data cleaning, KPIs, dashboard | Done |
 | RFM customer segmentation | Done |
-| XGBoost sales forecasting | Planned |
+| XGBoost sales forecasting | Done |
 | LangGraph agents and validation | Planned |
 | ReportLab PDF reports | Planned |
 | CSV upload, anomaly detection | Later |

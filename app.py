@@ -38,3 +38,8 @@ table = rfm.groupby("segment").agg(
 st.subheader("Customer segments")
 st.dataframe(table.round(1))
 st.plotly_chart(px.bar(table, y="revenue", title="Revenue by segment"))
+
+forecast = pd.read_parquet("data/processed/forecast.parquet")
+st.subheader("Sales forecast: last 12 weeks (test)")
+st.plotly_chart(px.line(forecast, labels={"value": "£", "InvoiceDate": "Week"}))
+st.caption("Seasonal naive performs best (WAPE 14.8%).")

@@ -4,3 +4,4 @@ pyarrow
 streamlit
 plotly
 scikit-learn
+xgboost

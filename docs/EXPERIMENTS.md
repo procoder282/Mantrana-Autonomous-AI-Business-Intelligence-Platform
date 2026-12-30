@@ -38,4 +38,12 @@ Caveat: silhouette is distance-based, so it favours K-Means.
 | Hibernating | 1,962 | 393.4 | 1.4 | 311 |
 
 ## 3. Forecasting
-Not run yet.
+
+| Model | MAE (£) | WAPE | vs. Seasonal naive | Rank |
+| :--- | ---: | ---: | :--- | :---: |
+| Seasonal naive | 41,429 | 14.8% | Baseline | 1 |
+| XGBoost | 49,294 | 17.7% | +7,865 (+19.0%) | 2 |
+| Naive | 62,100 | 22.2% | +20,671 (+49.9%) | 3 |
+
+XGBoost cuts error by about 21% against naive, but seasonal naive still beats it.
+Decision: Mantrana uses seasonal naive for forecasts and keeps XGBoost as the challenger to re-evaluate when there's more data.
